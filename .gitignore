@@ -1,0 +1,9 @@
+inventory.ini
+.ssh/
+.env
+*.pem
+*.key
+id_*
+known_hosts
+.vault_pass
+*.retry

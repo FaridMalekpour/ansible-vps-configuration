@@ -1,0 +1,75 @@
+ Container ansible-vps-configuration-controller-run-34c1173e04f8 Creating 
+ Container ansible-vps-configuration-controller-run-34c1173e04f8 Created 
+
+PLAY [Configure Linux VPSs] ****************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [test-vm]
+ok: [test-vm2]
+
+TASK [common : Install required packages] **************************************
+ok: [test-vm]
+ok: [test-vm2]
+
+TASK [common : Create standard directories] ************************************
+ok: [test-vm] => (item=/opt/apps)
+ok: [test-vm] => (item=/opt/scripts)
+ok: [test-vm] => (item=/opt/backups)
+ok: [test-vm2] => (item=/opt/apps)
+ok: [test-vm2] => (item=/opt/scripts)
+ok: [test-vm2] => (item=/opt/backups)
+
+TASK [common : Configure nginx welcome page] ***********************************
+ok: [test-vm]
+ok: [test-vm2]
+
+TASK [common : Deploy nginx configuration] *************************************
+ok: [test-vm]
+ok: [test-vm2]
+
+TASK [common : Validate nginx configuration] ***********************************
+ok: [test-vm]
+ok: [test-vm2]
+
+TASK [common : Create standard users] ******************************************
+ok: [test-vm] => (item=deploy)
+ok: [test-vm] => (item=monitoring)
+ok: [test-vm2] => (item=deploy)
+ok: [test-vm2] => (item=monitoring)
+
+TASK [common : Ensure required services are running] ***************************
+ok: [test-vm] => (item=nginx)
+ok: [test-vm] => (item=ssh)
+ok: [test-vm2] => (item=nginx)
+ok: [test-vm2] => (item=ssh)
+
+TASK [common : Apply pending configuration changes] ****************************
+
+TASK [common : Apply pending configuration changes] ****************************
+
+TASK [common : Verify nginx HTTP response] *************************************
+ok: [test-vm]
+ok: [test-vm2]
+
+TASK [common : Validate response content] **************************************
+ok: [test-vm] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+ok: [test-vm2] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [common : Approve VPS deployment] *****************************************
+ok: [test-vm] => {
+    "msg": "VPS configured and validated successfully."
+}
+ok: [test-vm2] => {
+    "msg": "VPS configured and validated successfully."
+}
+
+PLAY RECAP *********************************************************************
+test-vm                    : ok=11   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+test-vm2                   : ok=11   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

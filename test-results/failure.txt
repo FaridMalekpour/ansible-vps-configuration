@@ -1,0 +1,53 @@
+ Container ansible-vps-configuration-controller-run-80d8b148faf0 Creating 
+ Container ansible-vps-configuration-controller-run-80d8b148faf0 Created 
+
+PLAY [Configure Linux VPSs] ****************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [test-vm]
+
+TASK [common : Install required packages] **************************************
+ok: [test-vm]
+
+TASK [common : Create standard directories] ************************************
+ok: [test-vm] => (item=/opt/apps)
+ok: [test-vm] => (item=/opt/scripts)
+ok: [test-vm] => (item=/opt/backups)
+
+TASK [common : Configure nginx welcome page] ***********************************
+ok: [test-vm]
+
+TASK [common : Deploy nginx configuration] *************************************
+ok: [test-vm]
+
+TASK [common : Validate nginx configuration] ***********************************
+ok: [test-vm]
+
+TASK [common : Create standard users] ******************************************
+ok: [test-vm] => (item=deploy)
+ok: [test-vm] => (item=monitoring)
+
+TASK [common : Ensure required services are running] ***************************
+ok: [test-vm] => (item=nginx)
+ok: [test-vm] => (item=ssh)
+
+TASK [common : Apply pending configuration changes] ****************************
+
+TASK [common : Verify nginx HTTP response] *************************************
+ok: [test-vm]
+
+TASK [common : Validate response content] **************************************
+fatal: [test-vm]: FAILED! => {
+    "assertion": "nginx_expected_content in nginx_response.content",
+    "changed": false,
+    "evaluated_to": false,
+    "msg": "Assertion failed"
+}
+
+TASK [common : Report failed health check] *************************************
+fatal: [test-vm]: FAILED! => {"changed": false, "msg": "VPS health check failed. Deployment cannot be approved."}
+
+PLAY RECAP *********************************************************************
+test-vm                    : ok=9    changed=0    unreachable=0    failed=1    skipped=0    rescued=1    ignored=0   
+
+Exit code: 2

@@ -1,0 +1,23 @@
+---
+common_packages:
+  - curl
+  - htop
+  - nginx
+
+common_directories:
+  - /opt/apps
+  - /opt/scripts
+  - /opt/backups
+
+nginx_port: 8080
+
+
+common_users:
+  - deploy
+  - monitoring
+
+common_services:
+  - nginx
+  - ssh
+
+nginx_expected_content: "VPS configured successfully by Ansible"

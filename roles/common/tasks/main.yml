@@ -1,0 +1,71 @@
+---
+- name: Install required packages
+  ansible.builtin.apt:
+    name: "{{ common_packages }}"
+    state: present
+    update_cache: true
+
+- name: Create standard directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+  loop: "{{ common_directories }}"
+
+- name: Configure nginx welcome page
+  ansible.builtin.copy:
+    content: "VPS configured successfully by Ansible\n"
+    dest: /var/www/html/index.html
+    mode: '0644'
+
+- name: Deploy nginx configuration
+  ansible.builtin.template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/conf.d/vps-lab.conf
+    mode: '0644'
+  notify: Restart nginx
+
+- name: Validate nginx configuration
+  ansible.builtin.command: nginx -t
+  changed_when: false
+
+- name: Create standard users
+  ansible.builtin.user:
+    name: "{{ item }}"
+    shell: /bin/bash
+    create_home: true
+    state: present
+  loop: "{{ common_users }}"
+
+- name: Ensure required services are running
+  ansible.builtin.service:
+    name: "{{ item }}"
+    state: started
+    enabled: true
+  loop: "{{ common_services }}"
+
+- name: Apply pending configuration changes
+  ansible.builtin.meta: flush_handlers
+
+- name: Validate nginx health
+  block:
+    - name: Verify nginx HTTP response
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:{{ nginx_port }}"
+        status_code: 200
+        return_content: true
+      register: nginx_response
+
+    - name: Validate response content
+      ansible.builtin.assert:
+        that:
+          - nginx_expected_content in nginx_response.content
+
+  rescue:
+    - name: Report failed health check
+      ansible.builtin.fail:
+        msg: "VPS health check failed. Deployment cannot be approved."
+
+- name: Approve VPS deployment
+  ansible.builtin.debug:
+    msg: "VPS configured and validated successfully."

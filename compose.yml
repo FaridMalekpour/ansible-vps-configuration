@@ -1,0 +1,9 @@
+services:
+  controller:
+    build: .
+    image: ansible-controller:v1
+    volumes:
+      - .:/workspace:ro
+      - ${HOME}/.ssh/id_ed25519:/root/.ssh/id_ed25519:ro
+      - ${HOME}/.ssh/known_hosts:/root/.ssh/known_hosts:ro
+    command: ["ansible-playbook", "-i", "inventory.ini", "site.yml"]
